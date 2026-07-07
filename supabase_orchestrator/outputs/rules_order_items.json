@@ -1,0 +1,44 @@
+[
+  {
+    "column": "order_item_id",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "Order item ID must be unique for each row"
+  },
+  {
+    "column": "quantity",
+    "rule_type": "min_value",
+    "parameter": 1,
+    "description": "Quantity must be a positive number"
+  },
+  {
+    "column": "unit_price",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Unit price must be non-negative"
+  },
+  {
+    "column": "discount_percent",
+    "rule_type": "max_value",
+    "parameter": 100,
+    "description": "Discount percent should not exceed 100"
+  },
+  {
+    "column": "line_total",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Line total must be non-negative"
+  },
+  {
+    "column": "item_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "PROCESSING",
+      "CANCELLED",
+      "PENDING",
+      "SHIPPED",
+      "DELIVERED"
+    ],
+    "description": "Item status must be one of the valid predefined statuses"
+  }
+]

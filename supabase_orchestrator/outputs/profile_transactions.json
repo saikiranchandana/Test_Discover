@@ -1,0 +1,260 @@
+{
+  "table_name": "transactions",
+  "row_count": 5000,
+  "columns": [
+    "transaction_id",
+    "order_id",
+    "customer_id",
+    "transaction_date",
+    "transaction_time",
+    "transaction_type",
+    "amount",
+    "currency",
+    "payment_method",
+    "transaction_status",
+    "reference_number",
+    "description",
+    "merchant_id",
+    "processing_fee",
+    "net_amount",
+    "created_at",
+    "updated_at"
+  ],
+  "types": {
+    "transaction_id": "integer",
+    "order_id": "integer",
+    "customer_id": "integer",
+    "transaction_date": "date",
+    "transaction_time": "timestamp without time zone",
+    "transaction_type": "character varying",
+    "amount": "numeric",
+    "currency": "character varying",
+    "payment_method": "character varying",
+    "transaction_status": "character varying",
+    "reference_number": "character varying",
+    "description": "text",
+    "merchant_id": "character varying",
+    "processing_fee": "numeric",
+    "net_amount": "numeric",
+    "created_at": "timestamp without time zone",
+    "updated_at": "timestamp without time zone"
+  },
+  "nullables": {
+    "transaction_id": false,
+    "order_id": false,
+    "customer_id": false,
+    "transaction_date": false,
+    "transaction_time": true,
+    "transaction_type": false,
+    "amount": false,
+    "currency": true,
+    "payment_method": true,
+    "transaction_status": false,
+    "reference_number": true,
+    "description": true,
+    "merchant_id": true,
+    "processing_fee": true,
+    "net_amount": true,
+    "created_at": true,
+    "updated_at": true
+  },
+  "stats": {
+    "transaction_id": {
+      "null_count": 0,
+      "distinct_count": 5000,
+      "min": 1.0,
+      "max": 5000.0,
+      "avg": 2500.5
+    },
+    "order_id": {
+      "null_count": 0,
+      "distinct_count": 3156,
+      "min": 1.0,
+      "max": 5000.0,
+      "avg": 2496.9356
+    },
+    "customer_id": {
+      "null_count": 0,
+      "distinct_count": 3141,
+      "min": 4.0,
+      "max": 4999.0,
+      "avg": 2486.9608
+    },
+    "transaction_date": {
+      "null_count": 0,
+      "distinct_count": 366
+    },
+    "transaction_time": {
+      "null_count": 0,
+      "distinct_count": 366
+    },
+    "transaction_type": {
+      "null_count": 0,
+      "distinct_count": 3,
+      "min_length": 6,
+      "max_length": 8
+    },
+    "amount": {
+      "null_count": 0,
+      "distinct_count": 4992,
+      "min": 51.12,
+      "max": 10049.92,
+      "avg": 5020.091586
+    },
+    "currency": {
+      "null_count": 0,
+      "distinct_count": 4,
+      "min_length": 3,
+      "max_length": 3
+    },
+    "payment_method": {
+      "null_count": 0,
+      "distinct_count": 3,
+      "min_length": 10,
+      "max_length": 14
+    },
+    "transaction_status": {
+      "null_count": 0,
+      "distinct_count": 3,
+      "min_length": 6,
+      "max_length": 7
+    },
+    "reference_number": {
+      "null_count": 0,
+      "distinct_count": 5000,
+      "min_length": 14,
+      "max_length": 14
+    },
+    "description": {
+      "null_count": 0,
+      "distinct_count": 3151,
+      "min_length": 23,
+      "max_length": 26
+    },
+    "merchant_id": {
+      "null_count": 0,
+      "distinct_count": 3939,
+      "min_length": 14,
+      "max_length": 14
+    },
+    "processing_fee": {
+      "null_count": 2475,
+      "distinct_count": 1979,
+      "min": 1.0,
+      "max": 51.0,
+      "avg": 26.13811485148515
+    },
+    "net_amount": {
+      "null_count": 0,
+      "distinct_count": 4981,
+      "min": 54.94,
+      "max": 10045.67,
+      "avg": 5039.201684
+    },
+    "created_at": {
+      "null_count": 0,
+      "distinct_count": 1
+    },
+    "updated_at": {
+      "null_count": 0,
+      "distinct_count": 1
+    }
+  },
+  "sample": [
+    {
+      "transaction_id": 1,
+      "order_id": 391,
+      "customer_id": 1976,
+      "transaction_date": "2025-08-10",
+      "transaction_time": "2025-09-19 16:13:50.907926",
+      "transaction_type": "REVERSAL",
+      "amount": 4934.69,
+      "currency": "USD",
+      "payment_method": "Debit Card",
+      "transaction_status": "SUCCESS",
+      "reference_number": "TXN-0096041219",
+      "description": "Transaction for order 4963",
+      "merchant_id": "MERCHANT-04193",
+      "processing_fee": 25.42,
+      "net_amount": 2857.16,
+      "created_at": "2026-06-29 16:13:50.907926",
+      "updated_at": "2026-06-29 16:13:50.907926"
+    },
+    {
+      "transaction_id": 2,
+      "order_id": 528,
+      "customer_id": 4141,
+      "transaction_date": "2025-12-12",
+      "transaction_time": "2026-03-06 16:13:50.907926",
+      "transaction_type": "PAYMENT",
+      "amount": 5799.31,
+      "currency": "CAD",
+      "payment_method": "Credit Card",
+      "transaction_status": "FAILED",
+      "reference_number": "TXN-0469094620",
+      "description": "Transaction for order 3276",
+      "merchant_id": "MERCHANT-06356",
+      "processing_fee": 48.63,
+      "net_amount": 5030.49,
+      "created_at": "2026-06-29 16:13:50.907926",
+      "updated_at": "2026-06-29 16:13:50.907926"
+    },
+    {
+      "transaction_id": 3,
+      "order_id": 835,
+      "customer_id": 3950,
+      "transaction_date": "2025-08-20",
+      "transaction_time": "2025-10-21 16:13:50.907926",
+      "transaction_type": "REVERSAL",
+      "amount": 4736.08,
+      "currency": "CAD",
+      "payment_method": "Debit Card",
+      "transaction_status": "SUCCESS",
+      "reference_number": "TXN-0253832388",
+      "description": "Transaction for order 1259",
+      "merchant_id": "MERCHANT-06012",
+      "processing_fee": null,
+      "net_amount": 963.55,
+      "created_at": "2026-06-29 16:13:50.907926",
+      "updated_at": "2026-06-29 16:13:50.907926"
+    },
+    {
+      "transaction_id": 4,
+      "order_id": 4397,
+      "customer_id": 4335,
+      "transaction_date": "2025-07-14",
+      "transaction_time": "2025-11-08 16:13:50.907926",
+      "transaction_type": "REVERSAL",
+      "amount": 4781.65,
+      "currency": "EUR",
+      "payment_method": "Debit Card",
+      "transaction_status": "SUCCESS",
+      "reference_number": "TXN-0681220623",
+      "description": "Transaction for order 1956",
+      "merchant_id": "MERCHANT-00623",
+      "processing_fee": null,
+      "net_amount": 9976.21,
+      "created_at": "2026-06-29 16:13:50.907926",
+      "updated_at": "2026-06-29 16:13:50.907926"
+    },
+    {
+      "transaction_id": 5,
+      "order_id": 477,
+      "customer_id": 1849,
+      "transaction_date": "2025-08-08",
+      "transaction_time": "2026-02-05 16:13:50.907926",
+      "transaction_type": "REFUND",
+      "amount": 5511.44,
+      "currency": "EUR",
+      "payment_method": "Digital Wallet",
+      "transaction_status": "SUCCESS",
+      "reference_number": "TXN-0169907831",
+      "description": "Transaction for order 1347",
+      "merchant_id": "MERCHANT-08379",
+      "processing_fee": 45.3,
+      "net_amount": 4210.17,
+      "created_at": "2026-06-29 16:13:50.907926",
+      "updated_at": "2026-06-29 16:13:50.907926"
+    }
+  ]
+}

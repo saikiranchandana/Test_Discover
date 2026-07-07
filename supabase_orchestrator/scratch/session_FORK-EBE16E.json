@@ -1,0 +1,343 @@
+{
+    "context": {
+        "session_id": "FORK-EBE16E",
+        "target_tables": [
+            "products",
+            "orders",
+            "customers",
+            "order_items",
+            "transactions"
+        ],
+        "schema_verified": true,
+        "schemas_audited": {
+            "products": {
+                "product_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "product_name": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "category": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "subcategory": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "sku": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "description": {
+                    "type": "text",
+                    "nullable": true
+                },
+                "unit_price": {
+                    "type": "numeric",
+                    "nullable": false
+                },
+                "cost_price": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "stock_quantity": {
+                    "type": "integer",
+                    "nullable": true
+                },
+                "reorder_level": {
+                    "type": "integer",
+                    "nullable": true
+                },
+                "supplier_id": {
+                    "type": "integer",
+                    "nullable": true
+                },
+                "is_active": {
+                    "type": "boolean",
+                    "nullable": true
+                },
+                "product_status": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "created_date": {
+                    "type": "date",
+                    "nullable": false
+                },
+                "last_modified_date": {
+                    "type": "date",
+                    "nullable": true
+                },
+                "created_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "updated_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                }
+            },
+            "orders": {
+                "order_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "customer_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "order_date": {
+                    "type": "date",
+                    "nullable": false
+                },
+                "order_time": {
+                    "type": "time without time zone",
+                    "nullable": true
+                },
+                "required_date": {
+                    "type": "date",
+                    "nullable": true
+                },
+                "shipped_date": {
+                    "type": "date",
+                    "nullable": true
+                },
+                "order_status": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "shipping_method": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "shipping_cost": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "tax_amount": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "total_amount": {
+                    "type": "numeric",
+                    "nullable": false
+                },
+                "payment_method": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "payment_status": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "notes": {
+                    "type": "text",
+                    "nullable": true
+                },
+                "created_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "updated_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                }
+            },
+            "customers": {
+                "customer_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "customer_name": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "email": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "phone": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "country": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "state": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "city": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "postal_code": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "account_status": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "credit_limit": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "registration_date": {
+                    "type": "date",
+                    "nullable": false
+                },
+                "last_purchase_date": {
+                    "type": "date",
+                    "nullable": true
+                },
+                "created_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "updated_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                }
+            },
+            "order_items": {
+                "order_item_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "order_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "product_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "quantity": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "unit_price": {
+                    "type": "numeric",
+                    "nullable": false
+                },
+                "discount_percent": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "line_total": {
+                    "type": "numeric",
+                    "nullable": false
+                },
+                "item_status": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "created_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "updated_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                }
+            },
+            "transactions": {
+                "transaction_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "order_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "customer_id": {
+                    "type": "integer",
+                    "nullable": false
+                },
+                "transaction_date": {
+                    "type": "date",
+                    "nullable": false
+                },
+                "transaction_time": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "transaction_type": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "amount": {
+                    "type": "numeric",
+                    "nullable": false
+                },
+                "currency": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "payment_method": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "transaction_status": {
+                    "type": "character varying",
+                    "nullable": false
+                },
+                "reference_number": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "description": {
+                    "type": "text",
+                    "nullable": true
+                },
+                "merchant_id": {
+                    "type": "character varying",
+                    "nullable": true
+                },
+                "processing_fee": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "net_amount": {
+                    "type": "numeric",
+                    "nullable": true
+                },
+                "created_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                },
+                "updated_at": {
+                    "type": "timestamp without time zone",
+                    "nullable": true
+                }
+            }
+        },
+        "profiling_completed": false,
+        "anomaly_scan_completed": false,
+        "reconciliation_completed": false,
+        "manager_approval_granted": true,
+        "remediations_applied": 0,
+        "table_reports": {},
+        "action_log": [
+            "[07:15:35] [SESSION_MGR] Session forked from parent DQ-SESSION-E34EC7.",
+            "[07:15:35] [COORDINATOR] Starting audit pipeline FORK-EBE16E.",
+            "[07:15:35] [S6_DECOMPOSITION] Entering Fixed Path: Catalog discovery...",
+            "[07:15:35] [COORDINATOR] Discovered target catalog tables: ['products', 'orders', 'customers', 'order_items', 'transactions']",
+            "[07:15:35] [COORDINATOR] Audited schema for products: ['product_id', 'product_name', 'category', 'subcategory', 'sku', 'description', 'unit_price', 'cost_price', 'stock_quantity', 'reorder_level', 'supplier_id', 'is_active', 'product_status', 'created_date', 'last_modified_date', 'created_at', 'updated_at']",
+            "[07:15:35] [COORDINATOR] Audited schema for orders: ['order_id', 'customer_id', 'order_date', 'order_time', 'required_date', 'shipped_date', 'order_status', 'shipping_method', 'shipping_cost', 'tax_amount', 'total_amount', 'payment_method', 'payment_status', 'notes', 'created_at', 'updated_at']",
+            "[07:15:35] [COORDINATOR] Audited schema for customers: ['customer_id', 'customer_name', 'email', 'phone', 'country', 'state', 'city', 'postal_code', 'account_status', 'credit_limit', 'registration_date', 'last_purchase_date', 'created_at', 'updated_at']",
+            "[07:15:35] [COORDINATOR] Audited schema for order_items: ['order_item_id', 'order_id', 'product_id', 'quantity', 'unit_price', 'discount_percent', 'line_total', 'item_status', 'created_at', 'updated_at']",
+            "[07:15:35] [COORDINATOR] Audited schema for transactions: ['transaction_id', 'order_id', 'customer_id', 'transaction_date', 'transaction_time', 'transaction_type', 'amount', 'currency', 'payment_method', 'transaction_status', 'reference_number', 'description', 'merchant_id', 'processing_fee', 'net_amount', 'created_at', 'updated_at']"
+        ],
+        "error_message": null,
+        "max_turns": 12,
+        "current_turn": 0
+    },
+    "messages": [],
+    "saved_at": "2026-07-02 07:15:48"
+}

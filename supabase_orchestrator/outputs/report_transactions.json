@@ -1,0 +1,10 @@
+{
+  "table_name": "transactions",
+  "row_count": 5000,
+  "null_violations": {},
+  "format_violations": {},
+  "range_violations": {},
+  "duplicate_count": 0,
+  "foreign_key_violations": 0,
+  "is_clean": true
+}

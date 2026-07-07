@@ -1,0 +1,48 @@
+[
+  {
+    "column": "order_id",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "Order ID must be unique for each order"
+  },
+  {
+    "column": "total_amount",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Total amount must be a positive value"
+  },
+  {
+    "column": "order_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "PENDING",
+      "PROCESSING",
+      "SHIPPED",
+      "CANCELLED",
+      "DELIVERED"
+    ],
+    "description": "Order status must be one of the allowed defined statuses"
+  },
+  {
+    "column": "payment_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "COMPLETED",
+      "PENDING",
+      "FAILED"
+    ],
+    "description": "Payment status must be one of the allowed defined statuses"
+  },
+  {
+    "column": "customer_id",
+    "rule_type": "null_check",
+    "parameter": null,
+    "description": "Customer ID must not be null to link order to a valid customer"
+  },
+  {
+    "column": "shipping_cost",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Shipping cost must not be negative"
+  }
+]

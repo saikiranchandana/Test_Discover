@@ -1,0 +1,42 @@
+[
+  {
+    "column": "sku",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "SKU must be unique per product"
+  },
+  {
+    "column": "unit_price",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Unit price must be non-negative"
+  },
+  {
+    "column": "stock_quantity",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Stock quantity cannot be negative"
+  },
+  {
+    "column": "product_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "AVAILABLE",
+      "OUT_OF_STOCK",
+      "DISCONTINUED"
+    ],
+    "description": "Product status must be one of the allowed values"
+  },
+  {
+    "column": "sku",
+    "rule_type": "format_regex",
+    "parameter": "^SKU-[0-9]{8}$",
+    "description": "SKU must follow standard format SKU-XXXXXXXX"
+  },
+  {
+    "column": "product_name",
+    "rule_type": "null_check",
+    "parameter": null,
+    "description": "Product name must not be null"
+  }
+]

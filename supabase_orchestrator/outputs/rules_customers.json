@@ -1,0 +1,42 @@
+[
+  {
+    "column": "email",
+    "rule_type": "format_regex",
+    "parameter": "^[^@]+@[^@]+\\.[^@]+$",
+    "description": "Email must follow a valid address format"
+  },
+  {
+    "column": "customer_id",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "Customer ID must be unique for each customer"
+  },
+  {
+    "column": "email",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "Email address should be unique per customer"
+  },
+  {
+    "column": "credit_limit",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Credit limit must be a positive numeric value"
+  },
+  {
+    "column": "account_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "ACTIVE",
+      "SUSPENDED",
+      "INACTIVE"
+    ],
+    "description": "Account status must be one of the allowed defined states"
+  },
+  {
+    "column": "postal_code",
+    "rule_type": "length_check",
+    "parameter": 5,
+    "description": "Postal code should consistently be 5 characters long"
+  }
+]

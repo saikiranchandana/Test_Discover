@@ -1,0 +1,46 @@
+[
+  {
+    "column": "transaction_id",
+    "rule_type": "uniqueness",
+    "parameter": null,
+    "description": "Transaction ID must be unique for each record"
+  },
+  {
+    "column": "amount",
+    "rule_type": "min_value",
+    "parameter": 0,
+    "description": "Transaction amount must be positive"
+  },
+  {
+    "column": "transaction_type",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "PAYMENT",
+      "REFUND",
+      "REVERSAL"
+    ],
+    "description": "Transaction type must be one of the allowed categories"
+  },
+  {
+    "column": "transaction_status",
+    "rule_type": "enum_whitelist",
+    "parameter": [
+      "SUCCESS",
+      "FAILED",
+      "PENDING"
+    ],
+    "description": "Transaction status must be one of the allowed states"
+  },
+  {
+    "column": "currency",
+    "rule_type": "length_check",
+    "parameter": 3,
+    "description": "Currency code must be exactly 3 characters (ISO 4217 format)"
+  },
+  {
+    "column": "reference_number",
+    "rule_type": "format_regex",
+    "parameter": "^TXN-[0-9]{10}$",
+    "description": "Reference number must follow the pattern TXN- followed by 10 digits"
+  }
+]
