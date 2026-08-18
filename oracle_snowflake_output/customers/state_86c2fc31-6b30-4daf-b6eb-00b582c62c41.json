@@ -1,0 +1,207 @@
+{
+  "session_id": "86c2fc31-6b30-4daf-b6eb-00b582c62c41",
+  "input_file_path": "ddl_files\\customers.sql",
+  "output_subdir": "customers",
+  "parsed_oracle": {
+    "customers": {
+      "object_type": "TABLE",
+      "object_name": "customers",
+      "raw_oracle_sql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    customer_name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE,\n    phone VARCHAR(50),\n    country VARCHAR(100),\n    state VARCHAR(100),\n    city VARCHAR(100),\n    postal_code VARCHAR(20),\n    account_status VARCHAR(20) DEFAULT 'ACTIVE',\n    credit_limit DECIMAL(10, 2),\n    registration_date DATE NOT NULL,\n    last_purchase_date DATE,\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);",
+      "dependencies": [],
+      "attributes": {
+        "primary_key": "customer_id",
+        "unique_constraints": [
+          "email"
+        ],
+        "not_null_columns": [
+          "customer_id",
+          "customer_name",
+          "registration_date"
+        ],
+        "default_values": {
+          "account_status": "'ACTIVE'",
+          "created_at": "CURRENT_TIMESTAMP",
+          "updated_at": "CURRENT_TIMESTAMP"
+        },
+        "columns": {
+          "customer_id": "INT",
+          "customer_name": "VARCHAR(100)",
+          "email": "VARCHAR(255)",
+          "phone": "VARCHAR(50)",
+          "country": "VARCHAR(100)",
+          "state": "VARCHAR(100)",
+          "city": "VARCHAR(100)",
+          "postal_code": "VARCHAR(20)",
+          "account_status": "VARCHAR(20)",
+          "credit_limit": "DECIMAL(10, 2)",
+          "registration_date": "DATE",
+          "last_purchase_date": "DATE",
+          "created_at": "TIMESTAMP",
+          "updated_at": "TIMESTAMP"
+        }
+      }
+    }
+  },
+  "converted_snowflake": {
+    "customers": {
+      "object_name": "customers",
+      "object_type": "TABLE",
+      "snowflake_sql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    customer_name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) UNIQUE,\n    phone VARCHAR(50),\n    country VARCHAR(100),\n    state VARCHAR(100),\n    city VARCHAR(100),\n    postal_code VARCHAR(20),\n    account_status VARCHAR(20) DEFAULT 'ACTIVE',\n    credit_limit NUMBER(10, 2),\n    registration_date DATE NOT NULL,\n    last_purchase_date DATE,\n    created_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),\n    updated_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()\n);",
+      "conversion_notes": [
+        "INT for customer_id retained; Snowflake maps INT to NUMBER(38,0) internally.",
+        "DECIMAL(10,2) for credit_limit rewritten as NUMBER(10,2), Snowflake's canonical fixed-point type (DECIMAL is an accepted synonym, but NUMBER is idiomatic).",
+        "registration_date and last_purchase_date kept as DATE since they store calendar dates only (no time-of-day component implied by the names).",
+        "created_at and updated_at mapped from Oracle TIMESTAMP to TIMESTAMP_NTZ (no time-zone), Snowflake's equivalent for a plain wall-clock timestamp.",
+        "DEFAULT CURRENT_TIMESTAMP rewritten as DEFAULT CURRENT_TIMESTAMP() using Snowflake's function-call syntax.",
+        "PRIMARY KEY and UNIQUE constraints are preserved syntactically; note that in Snowflake these are metadata-only and NOT enforced (except NOT NULL)."
+      ],
+      "warning_flags": [
+        "PRIMARY KEY and UNIQUE constraints are not enforced by Snowflake - uniqueness/duplicates must be validated by the ETL/application layer.",
+        "Oracle's DEFAULT CURRENT_TIMESTAMP on updated_at only sets a value on INSERT; Oracle relies on a trigger for auto-update-on-modify. Snowflake has no on-update trigger, so updated_at will not refresh automatically on UPDATE - handle in the application or via a MERGE/Task."
+      ]
+    }
+  },
+  "unit_tests": {
+    "customers": [
+      {
+        "test_id": "TC_CUSTOMERS_001",
+        "target_object": "customers",
+        "test_type": "existence_check",
+        "test_description": "Verify that the CUSTOMERS table exists in the current schema.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'CUSTOMERS' AND TABLE_TYPE = 'BASE TABLE';",
+        "expected_result": "cnt = 1"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_002",
+        "target_object": "customers",
+        "test_type": "column_count_check",
+        "test_description": "Verify the CUSTOMERS table has exactly 14 columns as defined in the DDL.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS';",
+        "expected_result": "cnt = 14"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_003",
+        "target_object": "customers",
+        "test_type": "column_datatype_check",
+        "test_description": "Verify that all columns exist with their expected data types and precision/length.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS' AND ( (COLUMN_NAME = 'CUSTOMER_ID' AND DATA_TYPE = 'NUMBER') OR (COLUMN_NAME = 'CUSTOMER_NAME' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 100) OR (COLUMN_NAME = 'EMAIL' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 255) OR (COLUMN_NAME = 'PHONE' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 50) OR (COLUMN_NAME = 'COUNTRY' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 100) OR (COLUMN_NAME = 'STATE' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 100) OR (COLUMN_NAME = 'CITY' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 100) OR (COLUMN_NAME = 'POSTAL_CODE' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 20) OR (COLUMN_NAME = 'ACCOUNT_STATUS' AND DATA_TYPE = 'TEXT' AND CHARACTER_MAXIMUM_LENGTH = 20) OR (COLUMN_NAME = 'CREDIT_LIMIT' AND DATA_TYPE = 'NUMBER' AND NUMERIC_PRECISION = 10 AND NUMERIC_SCALE = 2) OR (COLUMN_NAME = 'REGISTRATION_DATE' AND DATA_TYPE = 'DATE') OR (COLUMN_NAME = 'LAST_PURCHASE_DATE' AND DATA_TYPE = 'DATE') OR (COLUMN_NAME = 'CREATED_AT' AND DATA_TYPE = 'TIMESTAMP_NTZ') OR (COLUMN_NAME = 'UPDATED_AT' AND DATA_TYPE = 'TIMESTAMP_NTZ') );",
+        "expected_result": "cnt = 14"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_004",
+        "target_object": "customers",
+        "test_type": "nullability_check",
+        "test_description": "Verify NOT NULL columns (CUSTOMER_ID, CUSTOMER_NAME, REGISTRATION_DATE) are enforced as non-nullable.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS' AND COLUMN_NAME IN ('CUSTOMER_ID','CUSTOMER_NAME','REGISTRATION_DATE') AND IS_NULLABLE = 'NO';",
+        "expected_result": "cnt = 3"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_005",
+        "target_object": "customers",
+        "test_type": "nullability_check",
+        "test_description": "Verify nullable columns allow NULL values as defined in the DDL.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS' AND COLUMN_NAME IN ('EMAIL','PHONE','COUNTRY','STATE','CITY','POSTAL_CODE','ACCOUNT_STATUS','CREDIT_LIMIT','LAST_PURCHASE_DATE','CREATED_AT','UPDATED_AT') AND IS_NULLABLE = 'YES';",
+        "expected_result": "cnt = 11"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_006",
+        "target_object": "customers",
+        "test_type": "primary_key_check",
+        "test_description": "Verify the PRIMARY KEY constraint exists on CUSTOMER_ID.",
+        "sql_assertion": "SHOW PRIMARY KEYS IN TABLE customers; SELECT COUNT(*) AS cnt FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE \"column_name\" = 'CUSTOMER_ID';",
+        "expected_result": "cnt = 1"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_007",
+        "target_object": "customers",
+        "test_type": "unique_constraint_check",
+        "test_description": "Verify the UNIQUE constraint exists on the EMAIL column.",
+        "sql_assertion": "SHOW UNIQUE KEYS IN TABLE customers; SELECT COUNT(*) AS cnt FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE \"column_name\" = 'EMAIL';",
+        "expected_result": "cnt = 1"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_008",
+        "target_object": "customers",
+        "test_type": "default_value_check",
+        "test_description": "Verify ACCOUNT_STATUS has a default value of 'ACTIVE'.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS' AND COLUMN_NAME = 'ACCOUNT_STATUS' AND COLUMN_DEFAULT = '''ACTIVE''';",
+        "expected_result": "cnt = 1"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_009",
+        "target_object": "customers",
+        "test_type": "default_value_check",
+        "test_description": "Verify CREATED_AT and UPDATED_AT default to CURRENT_TIMESTAMP().",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CUSTOMERS' AND COLUMN_NAME IN ('CREATED_AT','UPDATED_AT') AND UPPER(COLUMN_DEFAULT) LIKE 'CURRENT_TIMESTAMP%';",
+        "expected_result": "cnt = 2"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_010",
+        "target_object": "customers",
+        "test_type": "default_value_functional_check",
+        "test_description": "Insert a minimal row and verify ACCOUNT_STATUS defaults to 'ACTIVE' and timestamps are auto-populated.",
+        "sql_assertion": "INSERT INTO customers (customer_id, customer_name, registration_date) VALUES (900001, 'Default Test', CURRENT_DATE()); SELECT COUNT(*) AS cnt FROM customers WHERE customer_id = 900001 AND account_status = 'ACTIVE' AND created_at IS NOT NULL AND updated_at IS NOT NULL;",
+        "expected_result": "cnt = 1"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_011",
+        "target_object": "customers",
+        "test_type": "not_null_enforcement_check",
+        "test_description": "Verify inserting a NULL into CUSTOMER_NAME (NOT NULL) fails.",
+        "sql_assertion": "INSERT INTO customers (customer_id, customer_name, registration_date) VALUES (900002, NULL, CURRENT_DATE());",
+        "expected_result": "Statement fails with NOT NULL constraint violation error"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_012",
+        "target_object": "customers",
+        "test_type": "not_null_enforcement_check",
+        "test_description": "Verify inserting a NULL into REGISTRATION_DATE (NOT NULL) fails.",
+        "sql_assertion": "INSERT INTO customers (customer_id, customer_name, registration_date) VALUES (900003, 'Reg Null Test', NULL);",
+        "expected_result": "Statement fails with NOT NULL constraint violation error"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_013",
+        "target_object": "customers",
+        "test_type": "credit_limit_precision_check",
+        "test_description": "Verify CREDIT_LIMIT stores NUMBER(10,2) values with correct scale (2 decimal places).",
+        "sql_assertion": "INSERT INTO customers (customer_id, customer_name, registration_date, credit_limit) VALUES (900004, 'Credit Test', CURRENT_DATE(), 12345.678); SELECT credit_limit AS val FROM customers WHERE customer_id = 900004;",
+        "expected_result": "val = 12345.68 (rounded to scale 2)"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_014",
+        "target_object": "customers",
+        "test_type": "unique_enforcement_check",
+        "test_description": "Verify data-level uniqueness of EMAIL: no duplicate non-null email values exist.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM (SELECT email FROM customers WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 1);",
+        "expected_result": "cnt = 0"
+      },
+      {
+        "test_id": "TC_CUSTOMERS_015",
+        "target_object": "customers",
+        "test_type": "primary_key_uniqueness_check",
+        "test_description": "Verify data-level uniqueness and non-nullability of CUSTOMER_ID.",
+        "sql_assertion": "SELECT COUNT(*) AS cnt FROM (SELECT customer_id FROM customers GROUP BY customer_id HAVING COUNT(*) > 1) t;",
+        "expected_result": "cnt = 0"
+      }
+    ]
+  },
+  "validation_report": {
+    "overall_compatibility_score": 90.0,
+    "total_objects": 1,
+    "converted_objects": 1,
+    "warning_count": 2,
+    "unconverted_features": [
+      "PRIMARY KEY constraint (customer_id) is syntactically preserved but not enforced by Snowflake - metadata-only, allowing duplicate/null PK values at runtime.",
+      "UNIQUE constraint (email) is syntactically preserved but not enforced by Snowflake - duplicate emails can be inserted.",
+      "Auto-update semantics for updated_at: Oracle-style refresh on UPDATE is unavailable; DEFAULT CURRENT_TIMESTAMP() only fires on INSERT."
+    ],
+    "manual_review_items": [
+      "Verify that application/ETL logic enforces customer_id primary-key uniqueness and non-nullness, since Snowflake will not enforce PRIMARY KEY. Consider adding a data-quality check or dedup/merge logic.",
+      "Verify email uniqueness is enforced at the application or pipeline layer; Snowflake will not reject duplicate emails despite the UNIQUE clause.",
+      "Implement an explicit mechanism (application update, MERGE, or stream+task) to refresh updated_at on row modification, because Snowflake has no ON UPDATE trigger equivalent.",
+      "Confirm TIMESTAMP_NTZ is the desired mapping for created_at/updated_at; if the source Oracle TIMESTAMP carried session time-zone semantics, evaluate TIMESTAMP_LTZ/TIMESTAMP_TZ instead.",
+      "Validate that INT to NUMBER(38,0) implicit mapping for customer_id is acceptable for downstream integrations expecting a bounded integer type.",
+      "Reconcile unit tests TC_CUSTOMERS (PK/unique/NOT-NULL enforcement tests): since PK/UNIQUE are not enforced in Snowflake, enforcement-based tests may need to be reframed as data-level uniqueness checks rather than constraint-violation assertions."
+    ]
+  }
+}

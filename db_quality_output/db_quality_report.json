@@ -1,0 +1,395 @@
+{
+  "audit_metadata": {
+    "report_title": "Consolidated Enterprise Data Quality Audit Report",
+    "database": "PostgreSQL",
+    "schema_name": "public",
+    "audit_date": "2026-08-03",
+    "execution_mode": "FIXED",
+    "pipeline_stages": [
+      "schema-discoverer",
+      "enterprise-profiler",
+      "dq-rule-generator",
+      "dq-executor-reviewer"
+    ],
+    "tables_audited": 5,
+    "rows_per_table": 5000,
+    "total_rows_scanned": 25000,
+    "total_rules_executed": 40,
+    "rules_passed_raw": 33,
+    "rules_failed_raw": 7,
+    "all_failures_classified_as": "FALSE_POSITIVE"
+  },
+  "enterprise_summary": {
+    "raw_pass_rate_pct": 82.5,
+    "adjusted_pass_rate_pct": 100.0,
+    "effective_trustworthy_score": 88.0,
+    "governance_grade": "B / Conditional Pass",
+    "governance_rationale": "No verified true data defects exist among the executed rules; all 7 CRITICAL failures are validated false positives caused by applying UNIQUE assertions to foreign-key and non-key columns where duplicates are expected by design. However, multiple HIGH-severity latent issues (arithmetic reconciliation, date-ordering, negative margin, category hierarchy, status/stock mismatch) remain UNVERIFIED because no rule covered them. Grade is held at Conditional Pass until coverage gaps close.",
+    "dimension_rollup": {
+      "completeness": "PASS - all executed NOT_NULL rules passed; advisory nulls flagged (business-valid pending confirmation).",
+      "uniqueness": "MISLEADING FAIL - all 7 UNIQUE failures are false positives; all PK uniqueness passed; two genuine natural keys (products.sku, transactions.reference_number) lacked UNIQUE rules.",
+      "validity": "UNVERIFIED - no enum/domain/format/currency rules were executed.",
+      "consistency": "UNVERIFIED - HIGH-risk arithmetic, date-ordering, margin, and hierarchy checks were never executed."
+    }
+  },
+  "per_table_findings": [
+    {
+      "table_name": "customers",
+      "row_count": 5000,
+      "primary_key": "customer_id",
+      "foreign_keys": [],
+      "rules_executed": 4,
+      "rules_passed": 4,
+      "rules_failed": 0,
+      "raw_pass_rate_pct": 100.0,
+      "adjusted_pass_rate_pct": 100.0,
+      "false_positive_failures": 0,
+      "dimension_summary": {
+        "completeness": "PASS; last_purchase_date 30.18% null (advisory, likely never-purchased).",
+        "uniqueness": "PASS (customer_id PK unique; email is an undeclared natural key).",
+        "validity": "UNVERIFIED; phone hardcoded +1 prefix inconsistent with 5 countries.",
+        "consistency": "UNVERIFIED; country/state/city geographic mismatch; created_at/updated_at frozen (distinct=1)."
+      },
+      "remediation": [
+        "Add geographic consistency rule (country/state/city coherence).",
+        "Add email/phone format validity rules; investigate hardcoded +1 prefix.",
+        "Investigate frozen created_at/updated_at (possible ETL/default artifact).",
+        "Confirm last_purchase_date nulls are business-valid."
+      ]
+    },
+    {
+      "table_name": "order_items",
+      "row_count": 5000,
+      "primary_key": "order_item_id",
+      "foreign_keys": [
+        "order_id->orders.order_id",
+        "product_id->products.product_id"
+      ],
+      "rules_executed": 9,
+      "rules_passed": 7,
+      "rules_failed": 2,
+      "raw_pass_rate_pct": 77.78,
+      "adjusted_pass_rate_pct": 100.0,
+      "false_positive_failures": 2,
+      "failed_rules": [
+        {
+          "rule_id": "RL_order_items_order_id_UNIQUE",
+          "column": "order_id",
+          "role": "FK",
+          "violations": 1817,
+          "verdict": "FALSE_POSITIVE"
+        },
+        {
+          "rule_id": "RL_order_items_product_id_UNIQUE",
+          "column": "product_id",
+          "role": "FK",
+          "violations": 1837,
+          "verdict": "FALSE_POSITIVE"
+        }
+      ],
+      "dimension_summary": {
+        "completeness": "PASS (0 nulls).",
+        "uniqueness": "FALSE-POSITIVE fails on FK columns; no true defect.",
+        "validity": "UNVERIFIED.",
+        "consistency": "HIGH RISK (uncovered) - line_total does not reconcile with quantity*unit_price*(1-discount)."
+      },
+      "remediation": [
+        "Replace UNIQUE rules on order_id/product_id with FK referential-integrity checks.",
+        "Add HIGH-priority arithmetic reconciliation for line_total."
+      ]
+    },
+    {
+      "table_name": "orders",
+      "row_count": 5000,
+      "primary_key": "order_id",
+      "foreign_keys": [
+        "customer_id->customers.customer_id"
+      ],
+      "rules_executed": 7,
+      "rules_passed": 6,
+      "rules_failed": 1,
+      "raw_pass_rate_pct": 85.71,
+      "adjusted_pass_rate_pct": 100.0,
+      "false_positive_failures": 1,
+      "failed_rules": [
+        {
+          "rule_id": "RL_orders_customer_id_UNIQUE",
+          "column": "customer_id",
+          "role": "FK",
+          "violations": 1858,
+          "verdict": "FALSE_POSITIVE"
+        }
+      ],
+      "dimension_summary": {
+        "completeness": "PASS; shipped_date 20.56% null (advisory, unshipped orders).",
+        "uniqueness": "FALSE-POSITIVE fail on FK customer_id.",
+        "validity": "UNVERIFIED.",
+        "consistency": "HIGH RISK (uncovered) - shipped_date < order_date date-ordering violations; frozen timestamps; notes near-constant (distinct=2)."
+      },
+      "remediation": [
+        "Replace UNIQUE rule on customer_id with FK orphan check.",
+        "Add HIGH-priority date-ordering rule (shipped_date >= order_date; required_date >= order_date).",
+        "Investigate frozen timestamps and confirm shipped_date null semantics."
+      ]
+    },
+    {
+      "table_name": "products",
+      "row_count": 5000,
+      "primary_key": "product_id",
+      "foreign_keys": [],
+      "rules_executed": 8,
+      "rules_passed": 7,
+      "rules_failed": 1,
+      "raw_pass_rate_pct": 87.5,
+      "adjusted_pass_rate_pct": 100.0,
+      "false_positive_failures": 1,
+      "failed_rules": [
+        {
+          "rule_id": "RL_products_supplier_id_UNIQUE",
+          "column": "supplier_id",
+          "role": "non-key",
+          "violations": 4899,
+          "verdict": "FALSE_POSITIVE"
+        }
+      ],
+      "dimension_summary": {
+        "completeness": "PASS; reorder_level 50.38% null and last_modified_date 39.6% null (advisory).",
+        "uniqueness": "FALSE-POSITIVE fail on supplier_id; genuine natural key sku lacked a UNIQUE rule.",
+        "validity": "UNVERIFIED.",
+        "consistency": "HIGH RISK (uncovered) - cost_price > unit_price (negative margin); category/subcategory hierarchy broken; product_status vs stock inconsistency (OUT_OF_STOCK with stock=628)."
+      },
+      "remediation": [
+        "Replace UNIQUE rule on supplier_id with reference check; add UNIQUE rule on sku.",
+        "Add HIGH-priority margin rule (cost_price <= unit_price).",
+        "Add category/subcategory hierarchy and product_status-vs-stock consistency rules.",
+        "Investigate high null rates on reorder_level and last_modified_date."
+      ]
+    },
+    {
+      "table_name": "transactions",
+      "row_count": 5000,
+      "primary_key": "transaction_id",
+      "foreign_keys": [
+        "customer_id->customers.customer_id",
+        "order_id->orders.order_id"
+      ],
+      "rules_executed": 12,
+      "rules_passed": 9,
+      "rules_failed": 3,
+      "raw_pass_rate_pct": 75.0,
+      "adjusted_pass_rate_pct": 100.0,
+      "false_positive_failures": 3,
+      "failed_rules": [
+        {
+          "rule_id": "RL_transactions_order_id_UNIQUE",
+          "column": "order_id",
+          "role": "FK",
+          "violations": 1844,
+          "verdict": "FALSE_POSITIVE"
+        },
+        {
+          "rule_id": "RL_transactions_customer_id_UNIQUE",
+          "column": "customer_id",
+          "role": "FK",
+          "violations": 1859,
+          "verdict": "FALSE_POSITIVE"
+        },
+        {
+          "rule_id": "RL_transactions_merchant_id_UNIQUE",
+          "column": "merchant_id",
+          "role": "non-key",
+          "violations": 1061,
+          "verdict": "FALSE_POSITIVE"
+        }
+      ],
+      "dimension_summary": {
+        "completeness": "PASS; processing_fee 49.5% null (advisory, null-as-zero semantics to confirm).",
+        "uniqueness": "FALSE-POSITIVE fails on FK/non-key columns; genuine natural key reference_number lacked a UNIQUE rule.",
+        "validity": "UNVERIFIED; currency (4 distinct) not validated against ISO allowlist.",
+        "consistency": "HIGH RISK (uncovered) - net_amount != amount - processing_fee; transaction_date vs transaction_time gaps."
+      },
+      "remediation": [
+        "Replace UNIQUE rules on order_id/customer_id/merchant_id with FK/reference checks; add UNIQUE rule on reference_number.",
+        "Add HIGH-priority arithmetic reconciliation (net_amount = amount - processing_fee).",
+        "Add transaction_status enum and currency ISO 4217 allowlist checks.",
+        "Clarify processing_fee null-as-zero semantics."
+      ]
+    }
+  ],
+  "false_positive_analysis": {
+    "count": 7,
+    "root_cause": "The rule-generator mis-applied the PK-style UNIQUE assertion (COUNT(col) - COUNT(DISTINCT col) = 0) to foreign-key and non-key business columns where duplicate values are semantically expected (one-to-many / many-to-one relationships).",
+    "verified_true_defects": 0,
+    "impact_on_score": "Artificially depressed raw pass rate from 100% to 82.5%; corrected to 100% adjusted after reclassification.",
+    "inverted_uniqueness_policy_note": "Non-key columns were wrongly given UNIQUE rules while the two genuine natural keys (products.sku, transactions.reference_number) were NOT \u2014 an inverted uniqueness policy.",
+    "items": [
+      {
+        "rule_id": "RL_order_items_order_id_UNIQUE",
+        "column": "order_items.order_id",
+        "role": "FK",
+        "violations": 1817
+      },
+      {
+        "rule_id": "RL_order_items_product_id_UNIQUE",
+        "column": "order_items.product_id",
+        "role": "FK",
+        "violations": 1837
+      },
+      {
+        "rule_id": "RL_orders_customer_id_UNIQUE",
+        "column": "orders.customer_id",
+        "role": "FK",
+        "violations": 1858
+      },
+      {
+        "rule_id": "RL_products_supplier_id_UNIQUE",
+        "column": "products.supplier_id",
+        "role": "non-key",
+        "violations": 4899
+      },
+      {
+        "rule_id": "RL_transactions_order_id_UNIQUE",
+        "column": "transactions.order_id",
+        "role": "FK",
+        "violations": 1844
+      },
+      {
+        "rule_id": "RL_transactions_customer_id_UNIQUE",
+        "column": "transactions.customer_id",
+        "role": "FK",
+        "violations": 1859
+      },
+      {
+        "rule_id": "RL_transactions_merchant_id_UNIQUE",
+        "column": "transactions.merchant_id",
+        "role": "non-key",
+        "violations": 1061
+      }
+    ]
+  },
+  "latent_issues": [
+    {
+      "table": "order_items",
+      "issue": "line_total != quantity*unit_price*(1-discount)",
+      "severity": "HIGH",
+      "dimension": "accuracy/consistency"
+    },
+    {
+      "table": "transactions",
+      "issue": "net_amount != amount - processing_fee",
+      "severity": "HIGH",
+      "dimension": "accuracy/consistency"
+    },
+    {
+      "table": "products",
+      "issue": "cost_price > unit_price (negative margin)",
+      "severity": "HIGH",
+      "dimension": "consistency"
+    },
+    {
+      "table": "products",
+      "issue": "category/subcategory hierarchy broken",
+      "severity": "HIGH",
+      "dimension": "consistency"
+    },
+    {
+      "table": "products",
+      "issue": "product_status vs stock_quantity inconsistency",
+      "severity": "HIGH",
+      "dimension": "consistency"
+    },
+    {
+      "table": "orders",
+      "issue": "date-ordering violation (shipped_date < order_date)",
+      "severity": "HIGH",
+      "dimension": "consistency"
+    },
+    {
+      "table": "customers",
+      "issue": "geographic inconsistency (country/state/city mismatch)",
+      "severity": "MEDIUM",
+      "dimension": "consistency"
+    },
+    {
+      "table": "customers",
+      "issue": "created_at/updated_at frozen (distinct=1)",
+      "severity": "MEDIUM",
+      "dimension": "consistency"
+    },
+    {
+      "table": "orders",
+      "issue": "created_at/updated_at frozen (distinct=1)",
+      "severity": "MEDIUM",
+      "dimension": "consistency"
+    },
+    {
+      "table": "transactions",
+      "issue": "reference_number natural key lacked a UNIQUE rule",
+      "severity": "MEDIUM",
+      "dimension": "uniqueness/coverage"
+    },
+    {
+      "table": "products",
+      "issue": "sku natural key lacked a UNIQUE rule",
+      "severity": "MEDIUM",
+      "dimension": "uniqueness/coverage"
+    },
+    {
+      "table": "customers",
+      "issue": "phone hardcoded +1 prefix",
+      "severity": "LOW",
+      "dimension": "validity"
+    },
+    {
+      "table": "customers",
+      "issue": "last_purchase_date 30.18% null",
+      "severity": "ADVISORY",
+      "dimension": "completeness"
+    },
+    {
+      "table": "orders",
+      "issue": "shipped_date 20.56% null",
+      "severity": "ADVISORY",
+      "dimension": "completeness"
+    },
+    {
+      "table": "products",
+      "issue": "reorder_level 50.38% null",
+      "severity": "ADVISORY",
+      "dimension": "completeness"
+    },
+    {
+      "table": "products",
+      "issue": "last_modified_date 39.6% null",
+      "severity": "ADVISORY",
+      "dimension": "completeness"
+    },
+    {
+      "table": "transactions",
+      "issue": "processing_fee 49.5% null",
+      "severity": "ADVISORY",
+      "dimension": "completeness"
+    }
+  ],
+  "coverage_gaps": [
+    "FK orphan / referential-integrity checks to replace the 7 mis-applied UNIQUE rules.",
+    "Arithmetic reconciliation: order_items.line_total and transactions.net_amount.",
+    "Margin check: products.cost_price <= unit_price.",
+    "Date-ordering check: orders.shipped_date >= order_date and required_date >= order_date.",
+    "Enum/domain checks: order_status, transaction_status, account_status, product_status.",
+    "Format checks: email, phone.",
+    "Currency ISO 4217 allowlist for transactions.currency.",
+    "UNIQUE rules for the two genuine natural keys: products.sku and transactions.reference_number.",
+    "Geographic and category hierarchy consistency reference checks."
+  ],
+  "recommendations": [
+    "IMMEDIATE: Retract the 7 false-positive UNIQUE rules and fix the rule-generator to distinguish PK/natural-key columns from FK/non-key columns before asserting UNIQUE.",
+    "HIGH: Author and execute arithmetic reconciliation (line_total, net_amount) and margin (cost_price <= unit_price) rules \u2014 highest true-defect probability.",
+    "HIGH: Add date-ordering rule for orders and consistency rules for products (hierarchy, status vs stock).",
+    "MEDIUM: Add UNIQUE rules on products.sku and transactions.reference_number (genuine natural keys).",
+    "MEDIUM: Add validity rules (email/phone format, currency ISO allowlist, status enums) to close the currently-unverified validity dimension.",
+    "MEDIUM: Investigate frozen timestamp columns across customers and orders as possible ETL/default-value defects.",
+    "GOVERNANCE: Hold enterprise grade at 'B / Conditional Pass'; do not upgrade to full pass on the 100% adjusted score until HIGH latent issues have executed coverage and returned clean.",
+    "RE-RUN: Re-execute the augmented ruleset and recompute scores; the 100% adjusted pass rate is provisional pending closure of the coverage gaps."
+  ]
+}

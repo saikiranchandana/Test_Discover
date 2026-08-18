@@ -1,0 +1,18 @@
+{
+  "customers.sql": {
+    "session_id": "21ebfedc-c399-4477-89ad-d5bdbf6058e3",
+    "status": "completed",
+    "overall_compatibility_score": 90.0,
+    "objects_converted": 1,
+    "duration_seconds": 128.9,
+    "output_dir": "oracle_snowflake_output\\customers"
+  },
+  "orders.sql": {
+    "session_id": "3a94dc4e-27bc-46bb-af9d-72d8be8e6932",
+    "status": "completed",
+    "overall_compatibility_score": 88.5,
+    "objects_converted": 1,
+    "duration_seconds": 135.2,
+    "output_dir": "oracle_snowflake_output\\orders"
+  }
+}

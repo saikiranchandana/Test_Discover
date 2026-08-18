@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-07-02 19:23:26",
-  "session_id": "DQ-SESSION-821F09",
+  "timestamp": "2026-07-07 17:11:58",
+  "session_id": "DQ-SESSION-E9A3D0",
   "manager_approval_granted": false,
   "tables_processed": [
     "products",
@@ -11,38 +11,7 @@
   ],
   "remediations_applied": 0,
   "schema_verified": true,
-  "table_reports": {
-    "products": {
-      "table_name": "products",
-      "row_count": 5000,
-      "null_violations": {},
-      "format_violations": {},
-      "range_violations": {},
-      "duplicate_count": 0,
-      "foreign_key_violations": 0,
-      "is_clean": true
-    },
-    "orders": {
-      "table_name": "orders",
-      "row_count": 5000,
-      "null_violations": {},
-      "format_violations": {},
-      "range_violations": {},
-      "duplicate_count": 0,
-      "foreign_key_violations": 0,
-      "is_clean": true
-    },
-    "customers": {
-      "table_name": "customers",
-      "row_count": 5000,
-      "null_violations": {},
-      "format_violations": {},
-      "range_violations": {},
-      "duplicate_count": 0,
-      "foreign_key_violations": 0,
-      "is_clean": true
-    }
-  },
+  "table_reports": {},
   "status": "FAILURE",
-  "last_error": "Profiling failed on table order_items: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.\nserver closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.\n"
+  "last_error": "Rule generation & validation failed on table products after 3 self-correction retries. Last error: Rule JSON generation/parsing failed: Connection error."
 }

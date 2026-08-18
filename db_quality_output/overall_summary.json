@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-07-13 18:35:06",
+  "session_id": "d44e519b-4963-4810-b8c3-b06c72a543a5",
+  "manager_approval_granted": false,
+  "tables_processed": [
+    "customers",
+    "transactions"
+  ],
+  "rules": {
+    "customers": [
+      {
+        "column": "customer_id",
+        "rule_type": "uniqueness",
+        "parameter": null,
+        "description": "customer_id is the primary key and must be unique across all rows"
+      },
+      {
+        "column": "email",
+        "rule_type": "format_regex",
+        "parameter": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+        "description": "email must follow a valid email address format"
+      },
+      {
+        "column": "phone",
+        "rule_type": "format_regex",
+        "parameter": "^[0-9]{10}$",
+        "description": "phone must be exactly 10 numeric digits"
+      },
+      {
+        "column": "account_status",
+        "rule_type": "enum_whitelist",
+        "parameter": [
+          "active",
+          "inactive",
+          "suspended"
+        ],
+        "description": "account_status must be one of the 3 allowed status values"
+      },
+      {
+        "column": "credit_limit",
+        "rule_type": "min_value",
+        "parameter": 0,
+        "description": "credit_limit must be non-negative"
+      },
+      {
+        "column": "last_purchase_date",
+        "rule_type": "custom_sql_check",
+        "parameter": "last_purchase_date >= registration_date",
+        "description": "last purchase date must not occur before the registration date"
+      }
+    ],
+    "transactions": [
+      {
+        "column": "transaction_id",
+        "rule_type": "uniqueness",
+        "parameter": null,
+        "description": "Primary key transaction_id must be unique across all 5000 rows"
+      },
+      {
+        "column": "amount",
+        "rule_type": "custom_sql_check",
+        "parameter": "amount > 0",
+        "description": "Transaction amount must be positive (observed min 51.12)"
+      },
+      {
+        "column": "transaction_status",
+        "rule_type": "enum_whitelist",
+        "parameter": [
+          "SUCCESS",
+          "FAILED",
+          "PENDING"
+        ],
+        "description": "Status must be one of the observed uppercase codes"
+      },
+      {
+        "column": "transaction_type",
+        "rule_type": "enum_whitelist",
+        "parameter": [
+          "PAYMENT",
+          "REFUND",
+          "REVERSAL"
+        ],
+        "description": "Transaction type must be one of the observed uppercase codes"
+      },
+      {
+        "column": "currency",
+        "rule_type": "enum_whitelist",
+        "parameter": [
+          "USD",
+          "CAD",
+          "EUR",
+          "GBP"
+        ],
+        "description": "Currency must be a valid 3-letter uppercase ISO code from observed set"
+      },
+      {
+        "column": "payment_method",
+        "rule_type": "enum_whitelist",
+        "parameter": [
+          "Debit Card",
+          "Credit Card",
+          "Digital Wallet"
+        ],
+        "description": "Payment method must match the Title Case observed values"
+      }
+    ]
+  },
+  "audit_reports": {
+    "customers": {
+      "table_name": "customers",
+      "row_count": 5000,
+      "null_violations": {},
+      "format_violations": {
+        "phone": 5000,
+        "account_status": 5000,
+        "last_purchase_date": 112
+      },
+      "range_violations": {},
+      "duplicate_count": 0,
+      "foreign_key_violations": 0,
+      "is_clean": false
+    },
+    "transactions": {
+      "table_name": "transactions",
+      "row_count": 5000,
+      "null_violations": {},
+      "format_violations": {},
+      "range_violations": {},
+      "duplicate_count": 0,
+      "foreign_key_violations": 0,
+      "is_clean": true
+    }
+  },
+  "remediations": {
+    "customers": {
+      "rows_affected": 0,
+      "suggestions": [
+        {
+          "action_type": "quarantine_anomalies",
+          "column_name": "last_purchase_date",
+          "target_val": null,
+          "reasoning": "112/5000 rows have last_purchase_date earlier than registration_date, a plausible genuine data-integrity anomaly. Quarantine these outlier rows for review rather than mutating; phone (5000/5000) and account_status (5000/5000) are excluded as full-table hits indicating rule mismatches, not corrupt data."
+        }
+      ]
+    }
+  },
+  "status": "SUCCESS"
+}

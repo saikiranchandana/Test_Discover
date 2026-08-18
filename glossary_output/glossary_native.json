@@ -1,0 +1,154 @@
+[
+  {
+    "table_name": "customers",
+    "column_name": "customer_id",
+    "data_type": "INT",
+    "business_term": "Customer Identifier",
+    "definition": "Unique system-generated integer that identifies a single customer record. Primary key of the customers table; NOT NULL and unique by definition.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "customer_name",
+    "data_type": "VARCHAR(100)",
+    "business_term": "Customer Name",
+    "definition": "Full name of the customer, up to 100 characters. Required field (NOT NULL). Directly identifies an individual.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "email",
+    "data_type": "VARCHAR(255)",
+    "business_term": "Email Address",
+    "definition": "Customer's email address, up to 255 characters. Optional (nullable) but must be unique across all customers when present.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "phone",
+    "data_type": "VARCHAR(50)",
+    "business_term": "Phone Number",
+    "definition": "Customer's contact telephone number stored as text, up to 50 characters. Optional (nullable).",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "country",
+    "data_type": "VARCHAR(100)",
+    "business_term": "Country",
+    "definition": "Country associated with the customer's address, up to 100 characters. Optional (nullable). Part of the customer's mailing address.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "state",
+    "data_type": "VARCHAR(100)",
+    "business_term": "State/Province",
+    "definition": "State or province of the customer's address, up to 100 characters. Optional (nullable). Part of the customer's mailing address.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "city",
+    "data_type": "VARCHAR(100)",
+    "business_term": "City",
+    "definition": "City of the customer's address, up to 100 characters. Optional (nullable). Part of the customer's mailing address.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "postal_code",
+    "data_type": "VARCHAR(20)",
+    "business_term": "Postal Code",
+    "definition": "Postal or ZIP code of the customer's address, up to 20 characters. Optional (nullable). Part of the customer's mailing address.",
+    "sensitivity": "pii"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "account_status",
+    "data_type": "VARCHAR(20)",
+    "business_term": "Account Status",
+    "definition": "Current status of the customer's account (e.g., ACTIVE), up to 20 characters. Optional (nullable) with a default value of 'ACTIVE'.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "credit_limit",
+    "data_type": "DECIMAL(10, 2)",
+    "business_term": "Credit Limit",
+    "definition": "Maximum credit amount extended to the customer, stored with two decimal places and up to 10 total digits. Optional (nullable).",
+    "sensitivity": "confidential"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "registration_date",
+    "data_type": "DATE",
+    "business_term": "Registration Date",
+    "definition": "Calendar date on which the customer registered. Required field (NOT NULL).",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "last_purchase_date",
+    "data_type": "DATE",
+    "business_term": "Last Purchase Date",
+    "definition": "Calendar date of the customer's most recent purchase. Optional (nullable); null likely indicates no recorded purchase.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "created_at",
+    "data_type": "TIMESTAMP",
+    "business_term": "Record Created Timestamp",
+    "definition": "Timestamp when the customer record was created. Optional (nullable) with a default of CURRENT_TIMESTAMP at insert time.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "customers",
+    "column_name": "updated_at",
+    "data_type": "TIMESTAMP",
+    "business_term": "Record Updated Timestamp",
+    "definition": "Timestamp of the most recent update to the customer record. Optional (nullable) with a default of CURRENT_TIMESTAMP.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "order_id",
+    "data_type": "INT",
+    "business_term": "Order Identifier",
+    "definition": "Unique integer identifier for each order record. Primary key of the orders table; NOT NULL. Serves as the canonical reference for an individual order.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "customer_id",
+    "data_type": "INT",
+    "business_term": "Customer Identifier",
+    "definition": "Integer reference to the customer who placed the order. Foreign key referencing customers(customer_id); nullable, so an order may exist without an associated customer record.",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "order_date",
+    "data_type": "DATE",
+    "business_term": "Order Date",
+    "definition": "Calendar date on which the order was placed. Required field (NOT NULL).",
+    "sensitivity": "internal"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "total_amount",
+    "data_type": "DECIMAL(10, 2)",
+    "business_term": "Order Total Amount",
+    "definition": "Monetary total value of the order, stored with up to 10 total digits and 2 decimal places. Required field (NOT NULL).",
+    "sensitivity": "confidential"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "status",
+    "data_type": "VARCHAR(20)",
+    "business_term": "Order Status",
+    "definition": "Textual status of the order, up to 20 characters. Required field (NOT NULL).",
+    "sensitivity": "internal"
+  }
+]

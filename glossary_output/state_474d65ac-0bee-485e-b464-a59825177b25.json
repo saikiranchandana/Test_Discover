@@ -1,0 +1,11 @@
+{
+  "session_id": "474d65ac-0bee-485e-b464-a59825177b25",
+  "parsed_tables": {
+    "customers": {
+      "table_name": "customers",
+      "source_file": "customers.sql"
+    }
+  },
+  "glossary_entries": {},
+  "reviews": {}
+}

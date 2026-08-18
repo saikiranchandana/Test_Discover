@@ -1,0 +1,602 @@
+{
+  "schema_name": "public",
+  "total_tables": 5,
+  "tables": {
+    "customers": {
+      "table_name": "customers",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "customer_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": "nextval('customers_customer_id_seq'::regclass)",
+          "max_length": null
+        },
+        {
+          "name": "customer_name",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 255
+        },
+        {
+          "name": "email",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 255
+        },
+        {
+          "name": "phone",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 20
+        },
+        {
+          "name": "country",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "state",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "city",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "postal_code",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 20
+        },
+        {
+          "name": "account_status",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": "'ACTIVE'::character varying",
+          "max_length": 50
+        },
+        {
+          "name": "credit_limit",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "registration_date",
+          "data_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "last_purchase_date",
+          "data_type": "date",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        }
+      ],
+      "primary_keys": [
+        "customer_id"
+      ],
+      "foreign_keys": []
+    },
+    "order_items": {
+      "table_name": "order_items",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "order_item_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": "nextval('order_items_order_item_id_seq'::regclass)",
+          "max_length": null
+        },
+        {
+          "name": "order_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "product_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "quantity",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "unit_price",
+          "data_type": "numeric",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "discount_percent",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": "0",
+          "max_length": null
+        },
+        {
+          "name": "line_total",
+          "data_type": "numeric",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "item_status",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": "'PENDING'::character varying",
+          "max_length": 50
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        }
+      ],
+      "primary_keys": [
+        "order_item_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "foreign_table": "orders",
+          "foreign_column": "order_id"
+        },
+        {
+          "column": "product_id",
+          "foreign_table": "products",
+          "foreign_column": "product_id"
+        }
+      ]
+    },
+    "orders": {
+      "table_name": "orders",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "order_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": "nextval('orders_order_id_seq'::regclass)",
+          "max_length": null
+        },
+        {
+          "name": "customer_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "order_date",
+          "data_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "order_time",
+          "data_type": "time without time zone",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "required_date",
+          "data_type": "date",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "shipped_date",
+          "data_type": "date",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "order_status",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "shipping_method",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "shipping_cost",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "tax_amount",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "total_amount",
+          "data_type": "numeric",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "payment_method",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "payment_status",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "notes",
+          "data_type": "text",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        }
+      ],
+      "primary_keys": [
+        "order_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "foreign_table": "customers",
+          "foreign_column": "customer_id"
+        }
+      ]
+    },
+    "products": {
+      "table_name": "products",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "product_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": "nextval('products_product_id_seq'::regclass)",
+          "max_length": null
+        },
+        {
+          "name": "product_name",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 255
+        },
+        {
+          "name": "category",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "subcategory",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "sku",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "description",
+          "data_type": "text",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "unit_price",
+          "data_type": "numeric",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "cost_price",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "stock_quantity",
+          "data_type": "integer",
+          "is_nullable": true,
+          "default": "0",
+          "max_length": null
+        },
+        {
+          "name": "reorder_level",
+          "data_type": "integer",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "supplier_id",
+          "data_type": "integer",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "is_active",
+          "data_type": "boolean",
+          "is_nullable": true,
+          "default": "true",
+          "max_length": null
+        },
+        {
+          "name": "product_status",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": "'AVAILABLE'::character varying",
+          "max_length": 50
+        },
+        {
+          "name": "created_date",
+          "data_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "last_modified_date",
+          "data_type": "date",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        }
+      ],
+      "primary_keys": [
+        "product_id"
+      ],
+      "foreign_keys": []
+    },
+    "transactions": {
+      "table_name": "transactions",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "transaction_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": "nextval('transactions_transaction_id_seq'::regclass)",
+          "max_length": null
+        },
+        {
+          "name": "order_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "customer_id",
+          "data_type": "integer",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "transaction_date",
+          "data_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "transaction_time",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "transaction_type",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "amount",
+          "data_type": "numeric",
+          "is_nullable": false,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "currency",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": "'USD'::character varying",
+          "max_length": 3
+        },
+        {
+          "name": "payment_method",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "transaction_status",
+          "data_type": "character varying",
+          "is_nullable": false,
+          "default": null,
+          "max_length": 50
+        },
+        {
+          "name": "reference_number",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 255
+        },
+        {
+          "name": "description",
+          "data_type": "text",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "merchant_id",
+          "data_type": "character varying",
+          "is_nullable": true,
+          "default": null,
+          "max_length": 100
+        },
+        {
+          "name": "processing_fee",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "net_amount",
+          "data_type": "numeric",
+          "is_nullable": true,
+          "default": null,
+          "max_length": null
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "max_length": null
+        }
+      ],
+      "primary_keys": [
+        "transaction_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "foreign_table": "customers",
+          "foreign_column": "customer_id"
+        },
+        {
+          "column": "order_id",
+          "foreign_table": "orders",
+          "foreign_column": "order_id"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "overall_compatibility_score": 90.0,
+  "total_objects": 1,
+  "converted_objects": 1,
+  "warning_count": 2,
+  "unconverted_features": [
+    "PRIMARY KEY constraint (customer_id) is syntactically preserved but not enforced by Snowflake - metadata-only, allowing duplicate/null PK values at runtime.",
+    "UNIQUE constraint (email) is syntactically preserved but not enforced by Snowflake - duplicate emails can be inserted.",
+    "Auto-update semantics for updated_at: Oracle-style refresh on UPDATE is unavailable; DEFAULT CURRENT_TIMESTAMP() only fires on INSERT."
+  ],
+  "manual_review_items": [
+    "Verify that application/ETL logic enforces customer_id primary-key uniqueness and non-nullness, since Snowflake will not enforce PRIMARY KEY. Consider adding a data-quality check or dedup/merge logic.",
+    "Verify email uniqueness is enforced at the application or pipeline layer; Snowflake will not reject duplicate emails despite the UNIQUE clause.",
+    "Implement an explicit mechanism (application update, MERGE, or stream+task) to refresh updated_at on row modification, because Snowflake has no ON UPDATE trigger equivalent.",
+    "Confirm TIMESTAMP_NTZ is the desired mapping for created_at/updated_at; if the source Oracle TIMESTAMP carried session time-zone semantics, evaluate TIMESTAMP_LTZ/TIMESTAMP_TZ instead.",
+    "Validate that INT to NUMBER(38,0) implicit mapping for customer_id is acceptable for downstream integrations expecting a bounded integer type.",
+    "Reconcile unit tests TC_CUSTOMERS (PK/unique/NOT-NULL enforcement tests): since PK/UNIQUE are not enforced in Snowflake, enforcement-based tests may need to be reframed as data-level uniqueness checks rather than constraint-violation assertions."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "session_id": "0c741ef1-2f76-4eba-9c74-fcb91110630e",
+  "discovered_schemas": {
+    "customers": {
+      "table_name": "customers",
+      "status": "DISCOVERED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "DISCOVERED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "DISCOVERED"
+    }
+  },
+  "profile_metrics": {
+    "customers": {
+      "table_name": "customers",
+      "status": "PROFILED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "PROFILED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "PROFILED"
+    }
+  },
+  "dq_rules": {
+    "customers": [
+      {
+        "table_name": "customers",
+        "status": "GENERATED"
+      }
+    ],
+    "orders": [
+      {
+        "table_name": "orders",
+        "status": "GENERATED"
+      }
+    ],
+    "products": [
+      {
+        "table_name": "products",
+        "status": "GENERATED"
+      }
+    ]
+  },
+  "dq_results": {
+    "customers": {
+      "table_name": "customers",
+      "status": "AUDITED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "AUDITED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "AUDITED"
+    }
+  }
+}

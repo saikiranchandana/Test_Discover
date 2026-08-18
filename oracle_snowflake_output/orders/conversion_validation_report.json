@@ -1,0 +1,19 @@
+{
+  "overall_compatibility_score": 88.5,
+  "total_objects": 1,
+  "converted_objects": 1,
+  "warning_count": 3,
+  "unconverted_features": [
+    "PRIMARY KEY enforcement on order_id - Snowflake stores the constraint as metadata only and does not enforce uniqueness at insert/load time",
+    "FOREIGN KEY referential integrity to customers(customer_id) - Snowflake does not enforce FK constraints; orphan rows can be inserted",
+    "Oracle DATE time-of-day component - order_date mapped to Snowflake DATE (date-only); any embedded time component would be silently dropped if the source actually stored time"
+  ],
+  "manual_review_items": [
+    "Implement application-level or ETL-level enforcement of order_id uniqueness and customer_id referential integrity, since Snowflake treats PK/FK as informational only. Tests TEST_ORDERS_006 (SHOW IMPORTED KEYS) and TEST_ORDERS_005 only validate constraint metadata, not actual enforcement - add data-level dedup and orphan guards to the load pipeline.",
+    "Confirm order_date semantics with source data profiling; if any time-of-day values exist in the Oracle DATE column, change the Snowflake type from DATE to TIMESTAMP_NTZ before migration to prevent silent time loss.",
+    "Ensure the referenced 'customers' table (with customer_id) is deployed before 'orders'; the FOREIGN KEY clause and CREATE OR REPLACE ordering will fail if the dependency is absent. Validate deployment/dependency ordering in the orchestrator.",
+    "Complete the datatype-check test TEST_ORDERS_003 - its sql_assertion contains a placeholder (NOT (...)) and does not actually assert INT/DECIMAL(10,2)/VARCHAR(20) datatypes; fill in the precision/scale/length predicates so the test is executable and meaningful.",
+    "Review use of CREATE OR REPLACE TABLE for production deployment - it drops and recreates the table, destroying existing data and dependent objects; consider CREATE TABLE IF NOT EXISTS or migration-safe DDL for non-initial deployments.",
+    "Verify TEST_ORDERS_013 decimal bound (ABS >= 100000000 for DECIMAL(10,2)) accounts for scale correctly (max magnitude is 99999999.99); the threshold is correct but confirm negative values and rounding behavior are intended to be allowed."
+  ]
+}

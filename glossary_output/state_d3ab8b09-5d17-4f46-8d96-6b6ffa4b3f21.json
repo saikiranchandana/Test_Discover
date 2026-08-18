@@ -1,0 +1,33 @@
+{
+  "session_id": "d3ab8b09-5d17-4f46-8d96-6b6ffa4b3f21",
+  "parsed_tables": {
+    "customers": {
+      "table_name": "customers",
+      "source_file": "customers.sql"
+    },
+    "orders": {
+      "table_name": "orders",
+      "source_file": "orders.sql"
+    }
+  },
+  "glossary_entries": {
+    "customers": [
+      {
+        "table_name": "customers"
+      }
+    ],
+    "orders": [
+      {
+        "table_name": "orders"
+      }
+    ]
+  },
+  "reviews": {
+    "customers": {
+      "approved": true
+    },
+    "orders": {
+      "approved": true
+    }
+  }
+}

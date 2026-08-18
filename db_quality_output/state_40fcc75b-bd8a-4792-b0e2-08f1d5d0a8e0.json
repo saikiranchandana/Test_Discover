@@ -1,0 +1,101 @@
+{
+  "session_id": "40fcc75b-bd8a-4792-b0e2-08f1d5d0a8e0",
+  "discovered_schemas": {
+    "customers": {
+      "table_name": "customers",
+      "status": "DISCOVERED"
+    },
+    "order_items": {
+      "table_name": "order_items",
+      "status": "DISCOVERED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "DISCOVERED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "DISCOVERED"
+    },
+    "transactions": {
+      "table_name": "transactions",
+      "status": "DISCOVERED"
+    }
+  },
+  "profile_metrics": {
+    "customers": {
+      "table_name": "customers",
+      "status": "PROFILED"
+    },
+    "order_items": {
+      "table_name": "order_items",
+      "status": "PROFILED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "PROFILED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "PROFILED"
+    },
+    "transactions": {
+      "table_name": "transactions",
+      "status": "PROFILED"
+    }
+  },
+  "dq_rules": {
+    "customers": [
+      {
+        "table_name": "customers",
+        "status": "GENERATED"
+      }
+    ],
+    "order_items": [
+      {
+        "table_name": "order_items",
+        "status": "GENERATED"
+      }
+    ],
+    "orders": [
+      {
+        "table_name": "orders",
+        "status": "GENERATED"
+      }
+    ],
+    "products": [
+      {
+        "table_name": "products",
+        "status": "GENERATED"
+      }
+    ],
+    "transactions": [
+      {
+        "table_name": "transactions",
+        "status": "GENERATED"
+      }
+    ]
+  },
+  "dq_results": {
+    "customers": {
+      "table_name": "customers",
+      "status": "AUDITED"
+    },
+    "order_items": {
+      "table_name": "order_items",
+      "status": "AUDITED"
+    },
+    "orders": {
+      "table_name": "orders",
+      "status": "AUDITED"
+    },
+    "products": {
+      "table_name": "products",
+      "status": "AUDITED"
+    },
+    "transactions": {
+      "table_name": "transactions",
+      "status": "AUDITED"
+    }
+  }
+}
